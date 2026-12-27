@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crumb Club</title>
+<meta property="og:title" content="Crumb Club">
+<meta property="og:description" content="De zuurdesem-app met een community · The sourdough app with a community">
+<meta property="og:image" content="../icon.png">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F7F1E6;color:#2B2018;
+margin:0;line-height:1.55}main{max-width:720px;margin:0 auto;padding:32px 20px 64px}h1{font-family:Georgia,serif;color:#8A5528}
+h2{margin-top:40px;border-top:1px solid #E3D6C2;padding-top:24px}h3{margin-bottom:4px}p{margin-top:4px;white-space:pre-line}
+.muted{color:#7A6A5C}a{color:#C8642E}header{display:flex;align-items:center;gap:12px}header img{width:48px;height:48px;border-radius:12px}
+nav a{margin-right:16px}
+main{text-align:center;max-width:480px}header{justify-content:center;margin-top:24px}header img{width:72px;height:72px;border-radius:18px}
+.btn{display:block;margin:12px auto;padding:14px 20px;border-radius:14px;text-decoration:none;font-weight:600;max-width:320px}
+.primary{background:#8A5528;color:#fff}.store{background:#FFFCF6;color:#2B2018;border:1px solid #E6D9C4}.soon{color:#7A6A5C}
+</style></head>
+<body><main>
+<header><img src="../icon.png" alt=""></header>
+<h1 id="t"></h1><p id="b" class="muted"></p>
+<a id="open" class="btn primary" href="#"></a>
+<a id="play" class="btn store" href="https://play.google.com/store/apps/details?id=club.crumbclub.app">Google Play</a>
+<a id="ios" class="btn store" href="">App Store</a>
+<p id="soon" class="soon"></p>
+<p id="after" class="muted" style="margin-top:28px"></p>
+</main>
+<script>
+(function () {
+  var nl = (navigator.language || 'en').toLowerCase().indexOf('nl') === 0;
+  var T = nl ? {
+    t: 'Crumb Club', b: 'Zuurdesembrood bakken, samen. Bewaar je recepten en baksels, en bak die van anderen na.',
+    tr: 'Iemand deelde een zuurdesemrecept met je', br: 'Open het in Crumb Club om het te bekijken en te bewaren.',
+    open: 'Open in Crumb Club', soon: 'Binnenkort ook in de App Store.',
+    after: 'Nog geen app? Installeer hem en open deze link daarna opnieuw.'
+  } : {
+    t: 'Crumb Club', b: 'Bake better sourdough, together. Keep your recipes and bakes, and bake recipes from other bakers.',
+    tr: 'Someone shared a sourdough recipe with you', br: 'Open it in Crumb Club to see it and save it.',
+    open: 'Open in Crumb Club', soon: 'Coming soon to the App Store.',
+    after: 'No app yet? Install it, then open this link again.'
+  };
+  document.documentElement.lang = nl ? 'nl' : 'en';
+  var id = new URLSearchParams(location.search).get('id');
+  if (id && !/^[A-Za-z0-9_-]{1,64}$/.test(id)) id = null;
+  var $ = function (x) { return document.getElementById(x); };
+  $('t').textContent = id ? T.tr : T.t;
+  $('b').textContent = id ? T.br : T.b;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(navigator.userAgent);
+  var appStore = $('ios').getAttribute('href');
+  if (!appStore) { $('ios').style.display = 'none'; $('soon').textContent = T.soon; }
+  if (id) {
+    $('open').textContent = T.open;
+    $('open').href = android
+      ? 'intent://recipe/' + id + '#Intent;scheme=crumbclub;package=club.crumbclub.app;S.browser_fallback_url=' + encodeURIComponent($('play').href) + ';end'
+      : 'crumbclub://recipe/' + id;
+    $('after').textContent = T.after;
+  } else {
+    $('open').style.display = 'none';
+  }
+  if (ios) $('play').style.display = 'none';
+  if (android) { $('ios').style.display = 'none'; $('soon').textContent = ''; }
+})();
+</script>
+</body></html>
