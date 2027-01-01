@@ -28,6 +28,7 @@ main{text-align:center;max-width:480px}header{justify-content:center;margin-top:
 <a id="play" class="btn store" href="https://play.google.com/store/apps/details?id=club.crumbclub.app">Google Play</a>
 <a id="ios" class="btn store" href="https://apps.apple.com/app/id6852532748">App Store</a>
 <p id="soon" class="soon"></p>
+<p id="androidsoon" class="soon"></p>
 <p id="after" class="muted" style="margin-top:28px"></p>
 </main>
 <script>
@@ -37,11 +38,13 @@ main{text-align:center;max-width:480px}header{justify-content:center;margin-top:
     t: 'Crumb Club', b: 'Zuurdesembrood bakken, samen. Bewaar je recepten en baksels, en bak die van anderen na.',
     tr: 'Iemand deelde een zuurdesemrecept met je', br: 'Open het in Crumb Club om het te bekijken en te bewaren.',
     open: 'Open in Crumb Club', soon: 'Binnenkort ook in de App Store.',
+    android: 'De Android-app komt eraan. We testen hem nu.',
     after: 'Nog geen app? Installeer hem en open deze link daarna opnieuw.'
   } : {
     t: 'Crumb Club', b: 'Bake better sourdough, together. Keep your recipes and bakes, and bake recipes from other bakers.',
     tr: 'Someone shared a sourdough recipe with you', br: 'Open it in Crumb Club to see it and save it.',
     open: 'Open in Crumb Club', soon: 'Coming soon to the App Store.',
+    android: 'The Android app is coming. We are testing it now.',
     after: 'No app yet? Install it, then open this link again.'
   };
   document.documentElement.lang = nl ? 'nl' : 'en';
@@ -52,12 +55,14 @@ main{text-align:center;max-width:480px}header{justify-content:center;margin-top:
   $('b').textContent = id ? T.br : T.b;
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /android/i.test(navigator.userAgent);
+  var androidLive = false;
+  var fallback = androidLive ? $('play').href : location.href.split('?')[0];
   var appStore = $('ios').getAttribute('href');
   if (!appStore) { $('ios').style.display = 'none'; $('soon').textContent = T.soon; }
   if (id) {
     $('open').textContent = T.open;
     $('open').href = android
-      ? 'intent://recipe/' + id + '#Intent;scheme=crumbclub;package=club.crumbclub.app;S.browser_fallback_url=' + encodeURIComponent($('play').href) + ';end'
+      ? 'intent://recipe/' + id + '#Intent;scheme=crumbclub;package=club.crumbclub.app;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end'
       : 'crumbclub://recipe/' + id;
     $('after').textContent = T.after;
   } else {
@@ -65,6 +70,11 @@ main{text-align:center;max-width:480px}header{justify-content:center;margin-top:
   }
   if (ios) $('play').style.display = 'none';
   if (android) { $('ios').style.display = 'none'; $('soon').textContent = ''; }
+  if (!androidLive) {
+    $('play').style.display = 'none';
+    if (!ios) $('androidsoon').textContent = T.android;
+    if (android) $('after').textContent = '';
+  }
 })();
 </script>
 </body></html>
